@@ -1,0 +1,191 @@
+.voice-button {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--color-jarvis-accent), var(--color-jarvis-accent-dim));
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  box-shadow:
+    0 4px 16px rgba(0, 212, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.voice-button:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow:
+    0 8px 24px rgba(0, 212, 255, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.voice-button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.voice-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.voice-button:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(0, 212, 255, 0.5),
+    0 4px 16px rgba(0, 212, 255, 0.3);
+}
+
+.voice-button-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.voice-icon {
+  color: var(--color-jarvis-bg);
+  transition: all 0.2s;
+  z-index: 2;
+}
+
+.voice-icon.recording {
+  animation: micPulse 1s ease-in-out infinite;
+}
+
+.voice-icon.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes micPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Audio levels */
+.audio-levels {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.audio-levels span {
+  width: 3px;
+  background: var(--color-jarvis-bg);
+  border-radius: 2px;
+  opacity: 0.7;
+  animation: levelDance 0.1s ease-in-out infinite alternate;
+}
+
+.audio-levels span:nth-child(1) { animation-delay: 0ms; }
+.audio-levels span:nth-child(2) { animation-delay: 20ms; }
+.audio-levels span:nth-child(3) { animation-delay: 40ms; }
+.audio-levels span:nth-child(4) { animation-delay: 60ms; }
+.audio-levels span:nth-child(5) { animation-delay: 80ms; }
+
+@keyframes levelDance {
+  from { transform: scaleY(0.5); }
+  to { transform: scaleY(1); }
+}
+
+/* Pulse ring */
+.pulse-ring {
+  position: absolute;
+  inset: -8px;
+  border: 2px solid var(--color-jarvis-accent);
+  border-radius: 50%;
+  animation: pulseRing 1.5s ease-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Recording state */
+.voice-button.recording {
+  background: linear-gradient(135deg, var(--color-jarvis-error), #dc2626);
+  animation: recordPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes recordPulse {
+  0%, 100% { box-shadow: 0 4px 16px rgba(239, 68, 68, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+  50% { box-shadow: 0 8px 32px rgba(239, 68, 68, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+}
+
+/* Processing state */
+.voice-button.processing {
+  background: linear-gradient(135deg, var(--color-jarvis-warning), #d97706);
+}
+
+/* Denied state */
+.voice-button.denied {
+  background: var(--color-jarvis-border);
+  color: var(--color-jarvis-text-dim);
+}
+
+.voice-button.denied .voice-icon {
+  color: var(--color-jarvis-text-dim);
+}
+
+.permission-tooltip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-jarvis-panel);
+  border: 1px solid var(--color-jarvis-border);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  color: var(--color-jarvis-text-dim);
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.permission-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--color-jarvis-panel);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .voice-button {
+    width: 48px;
+    height: 48px;
+  }
+
+  .permission-tooltip {
+    font-size: 0.6875rem;
+    padding: 0.375rem 0.75rem;
+  }
+}
